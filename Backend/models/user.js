@@ -49,4 +49,4 @@ const userSchema = new mongoose.Schema({
     } 
 }, { timestamps: true }); // auto-adds createdAt and updatedAt
 
-module.exports = mongoose.model('User', userSchema);
+module.exports = mongoose.models.User || mongoose.model('User', userSchema);
