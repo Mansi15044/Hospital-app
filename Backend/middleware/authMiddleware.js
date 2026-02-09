@@ -1,6 +1,6 @@
 const jwt = require('jsonwebtoken');
 
-// 1. Middleware to protect routes (Verify Token)
+
 exports.protect = (req, res, next) => {
     let token = req.headers.authorization;
 
@@ -8,7 +8,7 @@ exports.protect = (req, res, next) => {
         try {
             token = token.split(' ')[1];
             const decoded = jwt.verify(token, process.env.JWT_SECRET);
-            req.user = decoded; // Adds { id, role } to the request
+            req.user = decoded; 
             next();
         } catch (error) {
             res.status(401).json({ message: "Not authorized, token failed" });
@@ -18,7 +18,7 @@ exports.protect = (req, res, next) => {
     }
 };
 
-// 2. Middleware to restrict by Role
+
 exports.authorize = (...roles) => {
     return (req, res, next) => {
         if (!roles.includes(req.user.role)) {

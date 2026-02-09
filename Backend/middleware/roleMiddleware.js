@@ -1,6 +1,6 @@
 const jwt = require('jsonwebtoken');
 
-// Middleware to verify token and check roles 
+
 exports.authorize = (...roles) => {
     return (req, res, next) => {
         const token = req.headers.authorization?.split(" ")[1];

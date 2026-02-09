@@ -12,32 +12,34 @@ const Register = () => {
         phone: '', 
         age: '', 
         gender: 'Male', 
-        role: 'patient' // Matches schema enum exactly
+        role: 'patient' 
     });
     const [agreed, setAgreed] = useState(false);
     const [showSuccess, setShowSuccess] = useState(false);
+    const [showPassword, setShowPassword] = useState(false);
     const navigate = useNavigate();
 
     const handleRegister = async (e) => {
         e.preventDefault();
-        
-        if (!agreed) {
-            alert("Please agree to the Terms and Conditions to proceed. ⚠️");
-            return;
-        }
+        if (!agreed) return alert("Please agree to the Terms & Privacy Policy. ⚠️");
 
         try {
-            // FIX: Convert age to Number and ensure role is exactly as per schema
+            // FIX: Map the UI display label to the exact schema enum values
             const finalData = { 
                 ...formData, 
-                age: Number(formData.age) 
+                age: Number(formData.age), // Required numeric conversion
+                // Ensures "Patient / User" becomes "patient" for the database
+                role: formData.role === "patient" ? "patient" : formData.role.toLowerCase() 
             };
+
+            console.log("SENDING DATA:", finalData); // Debug log
 
             await API.post('/auth/register', finalData);
             setShowSuccess(true); 
         } catch (err) {
-            // Displays specific backend validation errors in the alert
-            alert(err.response?.data?.message || "Registration failed. Check backend terminal.");
+            // Displays specific backend validation errors (e.g., Duplicate Email)
+            console.error("MISSION ERROR:", err.response?.data);
+            alert(err.response?.data?.message || "Registration failed. Check browser console.");
         }
     };
 
@@ -48,7 +50,7 @@ const Register = () => {
                     <div className="success-modal">
                         <div className="modal-icon">🎉</div>
                         <h3>Welcome to the Mission!</h3>
-                        <p>Your {formData.role} account has been created successfully.</p>
+                        <p>Your {formData.role} account is ready.</p>
                         <button onClick={() => navigate('/login')} className="btn-login">Go to Login</button>
                     </div>
                 </div>
@@ -76,10 +78,18 @@ const Register = () => {
                         </div>
 
                         <div className="form-row">
-                            <div className="form-group">
+                            <div className="form-group password-field">
                                 <label>Password</label>
-                                <input type="password" placeholder="••••••••" required
-                                    onChange={(e) => setFormData({...formData, password: e.target.value})} />
+                                <div className="input-with-icon">
+                                    <input 
+                                        type={showPassword ? "text" : "password"} 
+                                        placeholder="••••••••" required
+                                        onChange={(e) => setFormData({...formData, password: e.target.value})} 
+                                    />
+                                    <span className="eye-icon" onClick={() => setShowPassword(!showPassword)}>
+                                        {showPassword ? "👁️" : "👁️‍🗨️"}
+                                    </span>
+                                </div>
                             </div>
                             <div className="form-group">
                                 <label>Phone Number</label>
@@ -96,11 +106,8 @@ const Register = () => {
                             </div>
                             <div className="form-group">
                                 <label>Gender</label>
-                                <select 
-                                    className="role-select" 
-                                    style={{ marginBottom: 0 }}
-                                    onChange={(e) => setFormData({...formData, gender: e.target.value})}
-                                >
+                                <select className="role-select" style={{ marginBottom: 0 }}
+                                    onChange={(e) => setFormData({...formData, gender: e.target.value})}>
                                     <option value="Male">Male</option>
                                     <option value="Female">Female</option>
                                     <option value="Other">Other</option>
@@ -110,11 +117,9 @@ const Register = () => {
 
                         <div className="form-group">
                             <label>Register as a:</label>
-                            <select 
-                                className="role-select" 
+                            <select className="role-select" 
                                 value={formData.role}
-                                onChange={(e) => setFormData({...formData, role: e.target.value})}
-                            >
+                                onChange={(e) => setFormData({...formData, role: e.target.value})}>
                                 <option value="patient">Patient / User</option>
                                 <option value="admin">Administrator</option>
                             </select>
