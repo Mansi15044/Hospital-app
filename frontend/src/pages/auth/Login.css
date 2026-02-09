@@ -1,0 +1,198 @@
+/* Container and Card Structure */
+.login-container {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #e0f2f1; /* Light medical teal */
+    font-family: 'Inter', sans-serif;
+}
+
+.login-box {
+    display: flex;
+    width: 950px;
+    height: 550px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+/* Form Styles (Left Side) */
+.login-left {
+    flex: 1;
+    padding: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Vertical Alignment for the 3 boxes */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px; /* Consistent spacing between boxes */
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    position: relative; /* Essential for eye icon placement */
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #444;
+}
+
+.form-group input, .role-select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: 0.3s;
+    box-sizing: border-box; /* Prevents width issues */
+}
+
+.role-select {
+    background-color: #e0f7fa;
+    cursor: pointer;
+}
+
+/* Perfect Eye Icon Positioning */
+.password-field {
+    position: relative;
+}
+
+.password-toggle-icon {
+    position: absolute;
+    right: 12px;
+    top: 38px; /* Perfectly centered within the input field height */
+    cursor: pointer;
+    font-size: 18px;
+    opacity: 0.6;
+    z-index: 2;
+}
+
+.btn-login {
+    width: 100%;
+    padding: 14px;
+    background: #00acc1;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    margin-top: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-login:hover {
+    background: #00838f;
+    transform: translateY(-1px);
+}
+
+/* Branding Area */
+.login-right {
+    flex: 1;
+    background: #f0fdfa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-left: 1px solid #eee;
+}
+
+.main-logo {
+    max-width: 280px;
+    height: auto;
+}
+/* Spinner Animation */
+.spinner {
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 1s ease-in-out infinite;
+    margin: 0 auto;
+}
+/* Ensure the box grows to fit all fields comfortably */
+.register-box {
+    height: auto !important;
+    min-height: 650px;
+    padding-bottom: 30px;
+}
+
+/* Proper 2-column grid alignment */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+/* Precise vertical alignment for the 3 rows */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Eye Icon perfectly centered inside the input */
+.input-with-icon {
+    position: relative;
+    width: 100%;
+}
+
+.eye-icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%); /* Centers the eye vertically */
+    cursor: pointer;
+    font-size: 18px;
+    z-index: 5;
+}
+
+/* Updated Button Styles */
+.btn-login:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+/* Role Selector alignment fix */
+.role-select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    background-color: #e0f7fa;
+    font-size: 14px;
+    cursor: pointer;
+    box-sizing: border-box; /* Ensures boxes stay in a proper line */
+}
+
+/* Password eye-icon precision */
+.password-field {
+    position: relative;
+}
+
+.password-toggle-icon {
+    position: absolute;
+    right: 15px;
+    top: 38px;
+    cursor: pointer;
+    font-size: 18px;
+    z-index: 5;
+}
