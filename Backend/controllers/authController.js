@@ -1,4 +1,4 @@
-// Ensure this filename matches your folder: Backend/models/user.js
+// Matches the lowercase filename to stop OverwriteModelErrors
 const User = require('../models/user'); 
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
@@ -8,50 +8,48 @@ exports.register = async (req, res) => {
     try {
         const { name, email, password, phone, age, gender, role } = req.body;
 
-        // 1. Precise Role Mapping
-        // Matches your frontend dropdown "Patient / User" to schema "patient"
+        // 1. Precise Role Mapping: Frontend "Patient / User" -> Backend "patient"
         const dbRole = role === "Patient / User" ? "patient" : role.toLowerCase();
 
-        // 2. Normalize email for lookup
+        // 2. Case-insensitive email check
         let user = await User.findOne({ email: email.toLowerCase() });
         if (user) {
-            return res.status(400).json({ message: "User already exists with this email. ⚠️" });
+            return res.status(400).json({ message: "This email is already registered. ⚠️" });
         }
 
-        // 3. Hash Password
         const salt = await bcrypt.genSalt(10);
         const hashedPassword = await bcrypt.hash(password, salt);
 
-        // 4. Save User
+        // 3. Create User with Numeric conversion for Age
         user = new User({
             name,
             email: email.toLowerCase(),
             password: hashedPassword,
             phone,
-            age: Number(age), // Critical for Mongoose Number validation
+            age: Number(age), 
             gender,
             role: dbRole
         });
 
         await user.save();
-        res.status(201).json({ message: "User registered successfully! 🎉" });
+        res.status(201).json({ message: "Registration Successful! 🎉" });
     } catch (err) {
-        console.error("Registration Error:", err.message);
-        res.status(500).json({ message: "Server Error: " + err.message });
+        console.error("Backend Error:", err.message);
+        res.status(500).json({ message: "Database Error: " + err.message });
     }
 };
 
-// Login Logic with Match for Frontend Labels
+// Login Logic
 exports.login = async (req, res) => {
     const { email, password, role } = req.body;
     try {
-        // Map frontend "User" dropdown back to database "patient"
+        // Map frontend "User" dropdown back to "patient"
         const requestedRole = role === "User" ? "patient" : role.toLowerCase();
 
         const user = await User.findOne({ email: email.toLowerCase() });
         if (!user) return res.status(400).json({ message: "Invalid Credentials ❌" });
 
-        // Role Check
+        // Ensure the person logging in matches the role they registered with
         if (user.role !== requestedRole) {
             return res.status(403).json({ message: `Access Denied: You are not registered as a ${role}.` });
         }
