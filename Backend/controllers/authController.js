@@ -1,5 +1,5 @@
 // Matches the lowercase filename to stop OverwriteModelErrors
-const User = require('../models/user'); 
+const user = require('../models/user'); 
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 
@@ -9,7 +9,7 @@ exports.register = async (req, res) => {
         const { name, email, password, phone, age, gender, role } = req.body;
 
         // 1. Precise Role Mapping: Frontend "Patient / User" -> Backend "patient"
-        const dbRole = role === "Patient / User" ? "patient" : role.toLowerCase();
+        const dbRole = role === "Patient" ? "patient" : role.toLowerCase();
 
         // 2. Case-insensitive email check
         let user = await User.findOne({ email: email.toLowerCase() });
@@ -21,7 +21,7 @@ exports.register = async (req, res) => {
         const hashedPassword = await bcrypt.hash(password, salt);
 
         // 3. Create User with Numeric conversion for Age
-        user = new User({
+        user = new user({
             name,
             email: email.toLowerCase(),
             password: hashedPassword,
@@ -44,9 +44,9 @@ exports.login = async (req, res) => {
     const { email, password, role } = req.body;
     try {
         // Map frontend "User" dropdown back to "patient"
-        const requestedRole = role === "User" ? "patient" : role.toLowerCase();
+        const requestedRole = role === "user" ? "patient" : role.toLowerCase();
 
-        const user = await User.findOne({ email: email.toLowerCase() });
+        const user = await user.findOne({ email: email.toLowerCase() });
         if (!user) return res.status(400).json({ message: "Invalid Credentials ❌" });
 
         // Ensure the person logging in matches the role they registered with
